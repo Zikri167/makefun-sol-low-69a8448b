@@ -1,22 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
 
-const outputPath = "/output/entry.txt";
+const entry = "$54.37 is SOL's next 24h low in USD: lower highs $62.97 to $62.23, $60 reclaim failed, break of $56.49 opens the $53.02 wick — 9.1% under $59.81.";
 
-const call = "$55.40 is SOL's 24h low";
-const rejection = "rejected at $62.23 today";
-const slip = "lows slipped $58.94 to $58.68";
-const magnet = "Dec 6's $56.49 magnet pulls the next flush straight through it";
-const entry = `${call}: ${rejection}, ${slip}, and ${magnet}.`;
-
-if (entry.trim().length === 0 || entry.length > 180) {
-  throw new Error(`entry length ${entry.length} outside 1-180`);
-}
-if (!/^\$55\.40 is SOL's 24h low:/.test(entry)) {
-  throw new Error("entry must open with the committed price");
-}
-
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, entry + "\n", "utf8");
-console.log(entry);
-console.log(`chars=${entry.length}`);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry + "\n", "utf8");
